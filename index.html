@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topias Mäkinen – Oskilloskooppi-CV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-utility no-print">
+    <span class="brand-tag">OSCILLOSCOPE CV // TOPIAS MÄKINEN</span>
+    <div class="quick-tabs" role="tablist" aria-label="CV-osiot ja näkymät">
+      <button type="button" class="tab-btn active" data-section="profile">CH1 Profiili</button>
+      <button type="button" class="tab-btn" data-section="experience">CH2 Opinnot &amp; Työ</button>
+      <button type="button" class="tab-btn" data-section="skills">CH3 Osaaminen</button>
+      <button type="button" class="tab-btn" data-section="contact">CH4 Yhteystiedot</button>
+      <button type="button" id="certs-top-btn" class="tab-btn">Todistukset</button>
+      <button type="button" id="wave-only-btn" class="tab-btn">Vain käyrä</button>
+      <button type="button" id="normal-cv-btn" class="tab-btn tab-btn--featured">★ Normaali CV</button>
+      <button type="button" id="print-btn" class="tab-btn">Tulosta / PDF</button>
+    </div>
+  </div>
+
+  <main class="scope-chassis" id="scope-chassis">
+    <span class="chassis-screw tl" aria-hidden="true"></span>
+    <span class="chassis-screw tr" aria-hidden="true"></span>
+    <span class="chassis-screw bl" aria-hidden="true"></span>
+    <span class="chassis-screw br" aria-hidden="true"></span>
+
+    <section class="crt-section" aria-label="Oskilloskoopin näyttö">
+      <div class="jyu-meter-above" id="jyu-meter" aria-label="JYU opiskeluaikamittari">
+        <div class="jyu-meter-top">
+          <span class="jyu-badge">JYU LIVE</span>
+          <span id="jyu-duration">Lasketaan opiskeluaikaa...</span>
+          <span id="jyu-period">Periodi...</span>
+        </div>
+        <div class="jyu-bar-track">
+          <div class="jyu-bar-fill" id="jyu-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="crt-brand-bar">
+        <span class="tek-logo">Tektronix</span>
+        <span class="tek-model">2235A <small>100 MHz OSCILLOSCOPE</small></span>
+      </div>
+
+      <div class="crt-bezel">
+        <span class="bezel-screw tl" aria-hidden="true"></span>
+        <span class="bezel-screw tr" aria-hidden="true"></span>
+        <span class="bezel-screw bl" aria-hidden="true"></span>
+        <span class="bezel-screw br" aria-hidden="true"></span>
+
+        <div
+          class="crt-screen"
+          id="crt-screen"
+          role="button"
+          tabindex="0"
+          title="Klikkaa avataksesi pelkän tekstin kokoruutunäkymän"
+          aria-label="Oskilloskoopin näyttö – avaa kokoruututeksti"
+        >
+          <canvas id="wave-canvas" width="640" height="460"></canvas>
+
+          <div class="crt-overlay">
+            <div class="crt-topbar">
+              <span id="readout-channel">CH1: PROFIILI</span>
+              <span id="readout-volts">PAINO: TI / SW</span>
+              <span id="readout-time">TILA: TIIVIS</span>
+              <span id="readout-focus">FOCUS: CV</span>
+              <span class="expand-hint">[KLIKKAA = KOKORUUTU]</span>
+            </div>
+
+            <div class="crt-content" id="crt-content">
+              <!-- JS päivittää sisällön -->
+            </div>
+
+            <div class="crt-footer">
+              <span>Klikkaa näyttöä kokoruututekstiin • Nupit: rulla, raahaus tai klikkaa kehän merkintää</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vent-slots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <aside class="control-panel" aria-label="Säätimet">
+      <div class="panel-header">
+        <span class="model-title">VERTICAL &amp; HORIZONTAL</span>
+        <span class="model-sub">CAL 1kHz .5V</span>
+      </div>
+
+      <div class="control-group">
+        <div class="group-label">INTENSITY &amp; FOCUS (CV / TODISTUKSET)</div>
+        <div class="top-controls-grid">
+          <div class="knob-unit">
+            <button
+              type="button"
+              class="knob"
+              id="knob-intensity"
+              data-knob="intensity"
+              data-min="0"
+              data-max="100"
+              data-step="10"
+              data-value="75"
+              aria-label="Näytön heleys"
+            ></button>
+            <span>INTENSITY</span>
+          </div>
+
+          <div class="cal-loop" aria-hidden="true">
+            <span class="cal-tag">CAL</span>
+            <span class="cal-pin"></span>
+            <span class="cal-sub">1kHz .5V</span>
+          </div>
+
+          <!-- FOCUS-nuppi: 0 = CV (perus-CV-näkymä), 1 = TOD. (todistukset) -->
+          <div class="rotary-block compact-focus">
+            <div class="dial-ring mini-ring" id="focus-dial">
+              <button type="button" class="dial-mark active" data-target-knob="focus" data-val="0" style="--deg: -75deg;">CV</button>
+              <button type="button" class="dial-mark" data-target-knob="focus" data-val="1" style="--deg: 75deg;">TOD.</button>
+
+              <button
+                type="button"
+                class="knob rotary-knob mini-knob"
+                id="knob-focus"
+                data-knob="focus"
+                data-min="0"
+                data-max="1"
+                data-step="1"
+                data-value="0"
+                aria-label="Focus: perus-CV tai todistukset"
+              >
+                <span class="knob-cap"></span>
+              </button>
+            </div>
+            <span class="rotary-readout" id="label-focus">FOCUS: CV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="rotary-pair">
+          <div class="rotary-block">
+            <div class="group-label">CHANNEL / SECTION</div>
+            <div class="dial-ring" id="channel-dial">
+              <button type="button" class="dial-mark active" data-target-knob="channel" data-val="0" style="--deg: -120deg;">CH1</button>
+              <button type="button" class="dial-mark" data-target-knob="channel" data-val="1" style="--deg: -40deg;">CH2</button>
+              <button type="button" class="dial-mark" data-target-knob="channel" data-val="2" style="--deg: 40deg;">CH3</button>
+              <button type="button" class="dial-mark" data-target-knob="channel" data-val="3" style="--deg: 120deg;">CH4</button>
+
+              <button
+                type="button"
+                class="knob rotary-knob"
+                id="knob-channel"
+                data-knob="channel"
+                data-min="0"
+                data-max="3"
+                data-step="1"
+                data-value="0"
+                aria-label="Kanava ja CV-osio"
+              >
+                <span class="knob-cap"></span>
+              </button>
+            </div>
+            <span class="rotary-readout" id="label-channel">CH1: PROFIILI</span>
+          </div>
+
+          <div class="rotary-block">
+            <div class="group-label">VOLTS/DIV (PAINO)</div>
+            <div class="dial-ring" id="volts-dial">
+              <button type="button" class="dial-mark active" data-target-knob="volts" data-val="0" style="--deg: -110deg;">TI/SW</button>
+              <button type="button" class="dial-mark" data-target-knob="volts" data-val="1" style="--deg: 0deg;">MEDIA</button>
+              <button type="button" class="dial-mark" data-target-knob="volts" data-val="2" style="--deg: 110deg;">JOHT.</button>
+
+              <button
+                type="button"
+                class="knob rotary-knob"
+                id="knob-volts"
+                data-knob="volts"
+                data-min="0"
+                data-max="2"
+                data-step="1"
+                data-value="0"
+                aria-label="Osaamisen painotus"
+              >
+                <span class="knob-cap"></span>
+              </button>
+            </div>
+            <span class="rotary-readout" id="label-volts">OHJELMISTO &amp; TI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group bottom-hardware">
+        <div class="time-block">
+          <div class="group-label">SEC/DIV (TARKKUUS)</div>
+          <div class="dial-ring small-ring" id="time-dial">
+            <button type="button" class="dial-mark active" data-target-knob="time" data-val="0" style="--deg: -110deg;">TIIVIS</button>
+            <button type="button" class="dial-mark" data-target-knob="time" data-val="1" style="--deg: 0deg;">NORM</button>
+            <button type="button" class="dial-mark" data-target-knob="time" data-val="2" style="--deg: 110deg;">LAAJA</button>
+
+            <button
+              type="button"
+              class="knob rotary-knob"
+              id="knob-time"
+              data-knob="time"
+              data-min="0"
+              data-max="2"
+              data-step="1"
+              data-value="0"
+              aria-label="Tietojen tarkkuustaso"
+            >
+              <span class="knob-cap"></span>
+            </button>
+          </div>
+          <span class="rotary-readout" id="label-time">TIIVIS</span>
+        </div>
+
+        <div class="bnc-bank" aria-hidden="true">
+          <div class="bnc-port">
+            <span class="bnc-label">CH 1 OR X</span>
+            <div class="bnc-socket"><span class="bnc-core"></span></div>
+            <span class="bnc-spec">1MΩ 20pF</span>
+          </div>
+          <div class="gnd-post">
+            <span class="bnc-label">GND</span>
+            <div class="gnd-nut"></div>
+          </div>
+          <div class="bnc-port">
+            <span class="bnc-label">CH 2 OR Y</span>
+            <div class="bnc-socket"><span class="bnc-core"></span></div>
+            <span class="bnc-spec">1MΩ 20pF</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-indicator">
+          <span class="led" id="power-led"></span>
+          <span>POWER</span>
+        </div>
+        <button type="button" id="power-btn" class="power-btn on">ON</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="scope-feet no-print" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Kokoruututila: pelkkä teksti + kanavanvaihto suoraan lukutilassa + paluunappi -->
+  <div class="fullscreen-reader" id="fullscreen-reader" hidden role="dialog" aria-modal="true" aria-label="Tekstinäkymä kokoruudulla">
+    <div class="reader-topbar">
+      <div class="reader-channel-switcher" role="tablist" aria-label="Vaihda kanavaa lukutilassa">
+        <button type="button" class="reader-ch-btn active" data-section="profile">CH1 Profiili</button>
+        <button type="button" class="reader-ch-btn" data-section="experience">CH2 Opinnot &amp; Työ</button>
+        <button type="button" class="reader-ch-btn" data-section="skills">CH3 Osaaminen</button>
+        <button type="button" class="reader-ch-btn" data-section="contact">CH4 Yhteystiedot</button>
+        <button type="button" class="reader-ch-btn" data-section="certificates">Todistukset</button>
+      </div>
+      <button type="button" id="fullscreen-close-btn" class="reader-back-btn">← Palaa oskilloskooppiin</button>
+    </div>
+    <article class="reader-body" id="reader-body"></article>
+  </div>
+
+  <!-- Normaali CV-näkymä -->
+  <div class="normal-cv-modal" id="normal-cv-modal" hidden role="dialog" aria-modal="true" aria-label="Normaali CV">
+    <div class="normal-cv-bar">
+      <strong>Normaali CV – Topias Mäkinen</strong>
+      <div class="normal-cv-actions">
+        <button type="button" id="normal-cv-print-btn" class="reader-back-btn">Tulosta / PDF</button>
+        <button type="button" id="normal-cv-close-btn" class="reader-back-btn">← Palaa oskilloskooppiin</button>
+      </div>
+    </div>
+    <article class="normal-cv-sheet" id="normal-cv-sheet"></article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
