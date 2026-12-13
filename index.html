@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="top-utility no-print">
+  <div class="top-utility no-print" id="top-utility">
     <div class="top-utility-header">
       <span class="brand-tag">OSCILLOSCOPE CV // TOPIAS MÄKINEN</span>
       <div class="mobile-bar-actions">
@@ -42,7 +42,7 @@
     <span class="chassis-screw bl" aria-hidden="true"></span>
     <span class="chassis-screw br" aria-hidden="true"></span>
 
-    <section class="crt-section" aria-label="Oskilloskoopin näyttö">
+    <section class="crt-section" id="crt-section" aria-label="Oskilloskoopin näyttö">
       <div class="jyu-meter-above" id="jyu-meter" aria-label="JYU opiskeluaikamittari">
         <div class="jyu-meter-top">
           <span class="jyu-badge">JYU LIVE</span>
@@ -106,7 +106,7 @@
         <span class="model-sub">CAL 1kHz .5V</span>
       </div>
 
-      <div class="control-group">
+      <div class="control-group top-group">
         <div class="group-label">INTENSITY &amp; FOCUS (CV / TODISTUKSET)</div>
         <div class="top-controls-grid">
           <div class="knob-unit">
@@ -154,7 +154,7 @@
         </div>
       </div>
 
-      <div class="control-group">
+      <div class="control-group main-knobs-group">
         <div class="rotary-pair">
           <div class="rotary-block">
             <div class="group-label">CHANNEL / SECTION</div>
@@ -204,34 +204,34 @@
             </div>
             <span class="rotary-readout" id="label-volts">OHJELMISTO &amp; TI</span>
           </div>
+
+          <div class="rotary-block time-block">
+            <div class="group-label">SEC/DIV (TARKKUUS)</div>
+            <div class="dial-ring small-ring" id="time-dial">
+              <button type="button" class="dial-mark active" data-target-knob="time" data-val="0" style="--deg: -110deg;">TIIVIS</button>
+              <button type="button" class="dial-mark" data-target-knob="time" data-val="1" style="--deg: 0deg;">NORM</button>
+              <button type="button" class="dial-mark" data-target-knob="time" data-val="2" style="--deg: 110deg;">LAAJA</button>
+
+              <button
+                type="button"
+                class="knob rotary-knob"
+                id="knob-time"
+                data-knob="time"
+                data-min="0"
+                data-max="2"
+                data-step="1"
+                data-value="0"
+                aria-label="Tietojen tarkkuustaso"
+              >
+                <span class="knob-cap"></span>
+              </button>
+            </div>
+            <span class="rotary-readout" id="label-time">TIIVIS</span>
+          </div>
         </div>
       </div>
 
       <div class="control-group bottom-hardware">
-        <div class="time-block">
-          <div class="group-label">SEC/DIV (TARKKUUS)</div>
-          <div class="dial-ring small-ring" id="time-dial">
-            <button type="button" class="dial-mark active" data-target-knob="time" data-val="0" style="--deg: -110deg;">TIIVIS</button>
-            <button type="button" class="dial-mark" data-target-knob="time" data-val="1" style="--deg: 0deg;">NORM</button>
-            <button type="button" class="dial-mark" data-target-knob="time" data-val="2" style="--deg: 110deg;">LAAJA</button>
-
-            <button
-              type="button"
-              class="knob rotary-knob"
-              id="knob-time"
-              data-knob="time"
-              data-min="0"
-              data-max="2"
-              data-step="1"
-              data-value="0"
-              aria-label="Tietojen tarkkuustaso"
-            >
-              <span class="knob-cap"></span>
-            </button>
-          </div>
-          <span class="rotary-readout" id="label-time">TIIVIS</span>
-        </div>
-
         <div class="bnc-bank" aria-hidden="true">
           <div class="bnc-port">
             <span class="bnc-label">CH 1 OR X</span>

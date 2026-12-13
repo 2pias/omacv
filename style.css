@@ -15,6 +15,7 @@
   --glow-strength: 0.75;
   --blur-amount: 0px;
   --ui-scale: 1;
+  --crt-height: clamp(420px, 38vw, 520px);
 }
 
 * {
@@ -37,12 +38,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: clamp(8px, 1.8vw, 18px);
-  gap: 8px;
+  justify-content: flex-start;
+  padding: 14px clamp(12px, 2vw, 24px) 22px;
+  gap: 10px;
 }
 
-/* Lukitsee taustan kokonaan kun kokoruutu- tai Normaali CV -ikkuna on auki */
 body.modal-open {
   position: fixed;
   inset: 0;
@@ -52,14 +52,13 @@ body.modal-open {
 }
 
 .top-utility {
-  width: min(1220px, 100%);
+  width: min(1380px, 98vw);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 20;
+  gap: 10px;
+  z-index: 25;
 }
 
 .top-utility-header {
@@ -70,7 +69,7 @@ body.modal-open {
 }
 
 .brand-tag {
-  font-size: clamp(10px, 1.1vw, 12px);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #e5e7eb;
@@ -79,11 +78,11 @@ body.modal-open {
 .mobile-bar-actions {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .menu-toggle-btn {
-  background: #0e474e;
+  background: rgba(7, 22, 26, 0.95);
   border-color: var(--crt-glow);
   color: var(--crt-glow);
   font-weight: 800;
@@ -92,7 +91,7 @@ body.modal-open {
 .quick-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .tab-btn {
@@ -100,9 +99,9 @@ body.modal-open {
   color: #ffffff;
   border: 1px solid #4b5563;
   border-radius: 6px;
-  padding: 6px 10px;
+  padding: 7px 12px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
@@ -136,8 +135,8 @@ body.modal-open {
 
 .scope-chassis {
   position: relative;
-  width: min(1220px, 100%);
-  height: auto;
+  margin-top: 6px;
+  width: min(1380px, 98vw);
   background:
     repeating-linear-gradient(
       90deg,
@@ -149,14 +148,14 @@ body.modal-open {
     linear-gradient(180deg, var(--chassis) 0%, var(--chassis-mid) 55%, var(--chassis-dark) 100%);
   color: #111827;
   border-radius: 16px;
-  padding: clamp(10px, 1.6vw, 18px) clamp(10px, 2vw, 22px) 18px;
+  padding: 16px clamp(14px, 2vw, 24px) 18px;
   box-shadow:
     0 28px 65px rgba(0, 0, 0, 0.65),
     inset 0 2px 1px rgba(255, 255, 255, 0.75),
     inset 0 -3px 6px rgba(0, 0, 0, 0.25);
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(330px, 1.06fr);
-  gap: clamp(10px, 1.6vw, 18px);
+  grid-template-columns: minmax(0, 1.48fr) minmax(350px, 1.02fr);
+  gap: 18px;
   border: 2px solid #ece8dc;
   align-items: stretch;
 }
@@ -187,15 +186,15 @@ body.modal-open {
 .chassis-screw.br { bottom: 8px; right: 8px; }
 
 .scope-feet {
-  width: min(1080px, 94%);
+  width: min(1220px, 94%);
   display: flex;
   justify-content: space-between;
-  margin-top: -10px;
+  margin-top: -12px;
   padding: 0 36px;
 }
 
 .scope-feet span {
-  width: clamp(48px, 7vw, 72px);
+  width: clamp(54px, 7vw, 80px);
   height: 10px;
   background: #1f242d;
   border-radius: 0 0 8px 8px;
@@ -203,17 +202,18 @@ body.modal-open {
 }
 
 .crt-section {
+  position: relative;
   min-width: 0;
-  display: grid;
-  grid-template-rows: auto auto 380px auto;
-  gap: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .jyu-meter-above {
   background: #1d242b;
   border: 1px solid #4b5563;
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 7px 11px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -226,7 +226,7 @@ body.modal-open {
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: clamp(10px, 1vw, 11px);
+  font-size: 11.5px;
   font-weight: 700;
   color: #ffffff;
 }
@@ -268,30 +268,31 @@ body.modal-open {
 .tek-logo {
   font-family: system-ui, -apple-system, sans-serif;
   font-weight: 900;
-  font-size: clamp(15px, 1.6vw, 18px);
+  font-size: 19px;
   letter-spacing: -0.02em;
   color: #1f2937;
 }
 
 .tek-model {
   font-weight: 800;
-  font-size: clamp(12px, 1.3vw, 15px);
+  font-size: 14.5px;
   color: #1f2937;
 }
 
 .tek-model small {
-  font-size: clamp(9.5px, 1vw, 11px);
+  font-size: 11px;
   font-weight: 700;
   color: #374151;
 }
 
-/* Vakiokokoinen CRT-kehys ja -ruutu kaikilla kanavilla (myös Todistukset) */
+/* Näytön koko skaalautuu suhteessa oskilloskoopin kokoon ja pysyy vakiokokoisena kaikilla kanavilla */
 .crt-bezel {
   position: relative;
-  height: 100%;
-  min-height: 0;
+  height: var(--crt-height);
+  flex: 0 0 var(--crt-height);
+  overflow: hidden;
   background: linear-gradient(145deg, #76746c, #54524c);
-  padding: clamp(9px, 1.3vw, 14px);
+  padding: 13px;
   border-radius: 14px;
   border: 2px solid #47453f;
   box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.55);
@@ -315,10 +316,9 @@ body.modal-open {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 0;
-  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
+  border-radius: 12px;
   border: 3px solid #1b282b;
   background: radial-gradient(circle at center, #16636b 0%, var(--crt-bg) 74%, #062024 100%);
   box-shadow:
@@ -351,12 +351,13 @@ body.modal-open {
 .crt-overlay {
   position: relative;
   z-index: 2;
+  width: 100%;
   height: 100%;
-  min-height: 0;
-  padding: clamp(8px, 1.2vw, 13px);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
   filter: blur(var(--blur-amount));
 }
 
@@ -371,17 +372,18 @@ body.modal-open {
 }
 
 .crt-topbar {
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 5px;
-  font-size: clamp(9px, 0.95vw, 11px);
+  gap: 6px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--crt-glow);
   background: rgba(3, 15, 18, 0.88);
   border: 1px solid rgba(140, 254, 240, 0.35);
   border-radius: 6px;
-  padding: 5px 8px;
+  padding: 6px 10px;
 }
 
 .expand-hint {
@@ -389,15 +391,16 @@ body.modal-open {
 }
 
 .crt-content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
   background: rgba(4, 18, 22, 0.94);
   color: #ffffff;
   border: 1px solid rgba(140, 254, 240, 0.4);
   border-radius: 8px;
-  padding: clamp(9px, 1.3vw, 14px);
-  overflow-y: auto;
-  min-height: 0;
-  font-size: clamp(12px, 1.2vw, 13.5px);
-  line-height: 1.5;
+  padding: 14px 16px;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.55;
   transition: opacity 0.2s ease;
 }
 
@@ -409,30 +412,30 @@ body.modal-open {
 }
 
 .crt-content h1 {
-  font-size: clamp(15px, 1.6vw, 19px);
-  margin-bottom: 4px;
-}
-
-.crt-content h2 {
-  font-size: clamp(13.5px, 1.35vw, 16px);
+  font-size: clamp(18px, 1.5vw, 22px);
   margin-bottom: 6px;
 }
 
+.crt-content h2 {
+  font-size: clamp(15px, 1.25vw, 18px);
+  margin-bottom: 8px;
+}
+
 .crt-content ul {
-  padding-left: 18px;
+  padding-left: 20px;
   margin: 6px 0;
 }
 
 .crt-content li {
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .cert-card {
   border: 1px solid rgba(140, 254, 240, 0.3);
   background: rgba(14, 71, 78, 0.28);
   border-radius: 6px;
-  padding: 9px 11px;
-  margin-bottom: 9px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
 }
 
 .cert-header {
@@ -484,17 +487,18 @@ body.modal-open {
 }
 
 .crt-footer {
-  font-size: clamp(9px, 1vw, 10.5px);
+  flex: 0 0 auto;
+  font-size: 10.5px;
   color: #ffffff;
   background: rgba(3, 15, 18, 0.85);
   border-radius: 6px;
-  padding: 5px 8px;
+  padding: 5px 10px;
 }
 
 .vent-slots {
   display: flex;
   gap: 8px;
-  padding: 0 8px;
+  padding: 2px 8px 0;
 }
 
 .vent-slots span {
@@ -522,11 +526,11 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.34);
   border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 10px;
-  padding: 10px 12px 12px;
+  padding: 12px 14px;
 }
 
 .panel-header {
@@ -535,17 +539,17 @@ body.modal-open {
   align-items: baseline;
   gap: 6px;
   border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
-  padding-bottom: 4px;
+  padding-bottom: 5px;
 }
 
 .model-title {
   font-weight: 800;
-  font-size: 12px;
+  font-size: 12.5px;
   color: #111827;
 }
 
 .model-sub {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
   color: #1f2937;
   background: rgba(0, 0, 0, 0.08);
@@ -555,7 +559,7 @@ body.modal-open {
 
 .control-group {
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 
 .group-label {
@@ -569,9 +573,9 @@ body.modal-open {
 
 .top-controls-grid {
   display: grid;
-  grid-template-columns: auto auto minmax(96px, 1fr);
+  grid-template-columns: auto auto minmax(100px, 1fr);
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .cal-loop {
@@ -596,15 +600,15 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   font-size: calc(10px * var(--ui-scale));
   font-weight: 800;
   color: #111827;
 }
 
 .knob {
-  width: calc(40px * var(--ui-scale));
-  height: calc(40px * var(--ui-scale));
+  width: calc(42px * var(--ui-scale));
+  height: calc(42px * var(--ui-scale));
   border-radius: 50%;
   background:
     repeating-conic-gradient(
@@ -638,10 +642,15 @@ body.modal-open {
   z-index: 3;
 }
 
+/* Tietokoneella 2 saraketta + kolmas nuppi alhaalla BNC:n rinnalla */
 .rotary-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
+}
+
+.rotary-pair .time-block {
+  grid-column: 1 / -1;
 }
 
 .rotary-block,
@@ -654,8 +663,8 @@ body.modal-open {
 
 .dial-ring {
   position: relative;
-  width: calc(128px * var(--ui-scale));
-  height: calc(128px * var(--ui-scale));
+  width: calc(132px * var(--ui-scale));
+  height: calc(132px * var(--ui-scale));
   border-radius: 50%;
   border: 1.5px dashed rgba(17, 24, 39, 0.28);
   background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0.04) 100%);
@@ -665,18 +674,18 @@ body.modal-open {
 }
 
 .dial-ring.mini-ring {
-  width: calc(102px * var(--ui-scale));
-  height: calc(102px * var(--ui-scale));
+  width: calc(104px * var(--ui-scale));
+  height: calc(104px * var(--ui-scale));
 }
 
 .dial-ring.small-ring {
-  width: calc(120px * var(--ui-scale));
-  height: calc(120px * var(--ui-scale));
+  width: calc(122px * var(--ui-scale));
+  height: calc(122px * var(--ui-scale));
 }
 
 .rotary-knob {
-  width: calc(50px * var(--ui-scale));
-  height: calc(50px * var(--ui-scale));
+  width: calc(52px * var(--ui-scale));
+  height: calc(52px * var(--ui-scale));
   z-index: 2;
 }
 
@@ -705,7 +714,7 @@ body.modal-open {
   transform:
     translate(-50%, -50%)
     rotate(var(--deg))
-    translateY(calc(-47px * var(--ui-scale)))
+    translateY(calc(-49px * var(--ui-scale)))
     rotate(calc(-1 * var(--deg)));
   font-family: inherit;
   font-size: calc(9px * var(--ui-scale));
@@ -726,7 +735,7 @@ body.modal-open {
   transform:
     translate(-50%, -50%)
     rotate(var(--deg))
-    translateY(calc(-37px * var(--ui-scale)))
+    translateY(calc(-38px * var(--ui-scale)))
     rotate(calc(-1 * var(--deg)));
 }
 
@@ -734,7 +743,7 @@ body.modal-open {
   transform:
     translate(-50%, -50%)
     rotate(var(--deg))
-    translateY(calc(-44px * var(--ui-scale)))
+    translateY(calc(-45px * var(--ui-scale)))
     rotate(calc(-1 * var(--deg)));
 }
 
@@ -753,10 +762,7 @@ body.modal-open {
 }
 
 .bottom-hardware {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 6px;
+  display: block;
 }
 
 .bnc-bank {
@@ -766,7 +772,7 @@ body.modal-open {
   background: rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 8px;
-  padding: 6px 4px;
+  padding: 7px 6px;
 }
 
 .bnc-port,
@@ -815,8 +821,7 @@ body.modal-open {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px 8px;
-  margin-top: 2px;
+  padding: 5px 10px;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.08);
 }
@@ -855,7 +860,7 @@ body.modal-open {
   cursor: pointer;
 }
 
-/* Kokoruututila ja Normaali CV täyttävät aina 100% näytöstä (100dvh) ilman taustan näkymistä */
+/* Kokoruututila ja Normaali CV */
 .fullscreen-reader {
   position: fixed;
   inset: 0;
@@ -1019,34 +1024,54 @@ body.modal-open {
 }
 
 @media (max-width: 960px) {
-  body {
-    justify-content: flex-start;
+  :root {
+    --crt-height: 380px;
   }
 
   .scope-chassis {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
     gap: 14px;
-  }
-
-  .crt-section {
-    grid-template-rows: auto auto 340px auto;
   }
 }
 
-/* Mobiilioptimointi: ylärivi valikkonapin alle, kiinteä CRT-korkeus ja nupit vierekkäin */
+/* Puhelin: 3 nuppia vierekkäin lähekkäin, iso oskilloskooppi ja valikko näytön päällä */
 @media (max-width: 720px) {
   :root {
-    --ui-scale: 0.72;
+    --ui-scale: 0.62;
+    --crt-height: 430px;
+  }
+
+  body {
+    padding: 4px;
+    gap: 6px;
+  }
+
+  .scope-chassis {
+    margin-top: 0;
+    width: 100%;
+    border-radius: 12px;
+    padding: 6px 6px 12px;
+    gap: 8px;
   }
 
   .top-utility {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto;
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-end;
+    gap: 4px;
   }
 
   .top-utility-header {
     width: 100%;
+    justify-content: flex-end;
+  }
+
+  .brand-tag {
+    display: none;
   }
 
   .mobile-bar-actions {
@@ -1056,11 +1081,13 @@ body.modal-open {
   .quick-tabs {
     display: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    background: #171c24;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    padding: 8px;
+    gap: 5px;
+    width: 100%;
+    background: rgba(7, 22, 26, 0.96);
+    border: 1px solid var(--crt-glow);
+    border-radius: 8px;
+    padding: 7px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
   }
 
   .quick-tabs.open {
@@ -1070,35 +1097,31 @@ body.modal-open {
   .quick-tabs .tab-btn {
     width: 100%;
     text-align: center;
-    padding: 8px 6px;
-    font-size: 11.5px;
+    padding: 7px 5px;
+    font-size: 11px;
   }
 
-  .crt-section {
-    grid-template-rows: auto auto 290px auto;
+  .crt-topbar {
+    padding-right: 112px;
   }
 
   .top-controls-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 4px;
   }
 
   .cal-loop {
     display: none;
   }
 
-  /* Nupit pysyvät vierekkäin kahdessa sarakkeessa myös puhelimella */
+  /* Kolme nuppia vierekkäin lähellä toisiaan */
   .rotary-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
   }
 
-  .bottom-hardware {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-
-  .bnc-bank {
-    padding: 5px 2px;
+  .rotary-pair .time-block {
+    grid-column: auto;
   }
 
   .bnc-socket {
@@ -1114,11 +1137,8 @@ body.modal-open {
 
 @media (max-width: 390px) {
   :root {
-    --ui-scale: 0.64;
-  }
-
-  .crt-section {
-    grid-template-rows: auto auto 265px auto;
+    --ui-scale: 0.56;
+    --crt-height: 395px;
   }
 }
 

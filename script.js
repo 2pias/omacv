@@ -194,6 +194,8 @@ const state = {
 };
 
 const chassis = document.getElementById("scope-chassis");
+const crtSection = document.getElementById("crt-section");
+const topUtility = document.getElementById("top-utility");
 const crtScreen = document.getElementById("crt-screen");
 const crtContent = document.getElementById("crt-content");
 const readoutChannel = document.getElementById("readout-channel");
@@ -230,6 +232,34 @@ const jyuDurationEl = document.getElementById("jyu-duration");
 const jyuPeriodEl = document.getElementById("jyu-period");
 const jyuBarFillEl = document.getElementById("jyu-bar-fill");
 
+function syncScopeScreenScale() {
+  const isMobile = window.matchMedia("(max-width: 720px)").matches;
+  if (isMobile) {
+    document.documentElement.style.removeProperty("--crt-height");
+    return;
+  }
+  const chassisWidth = chassis.getBoundingClientRect().width;
+  const computedHeight = Math.max(410, Math.min(560, Math.round(chassisWidth * 0.37)));
+  document.documentElement.style.setProperty("--crt-height", `${computedHeight}px`);
+}
+
+function syncUtilityPlacement() {
+  const isMobile = window.matchMedia("(max-width: 720px)").matches;
+  if (isMobile) {
+    if (topUtility.parentElement !== crtSection) {
+      crtSection.prepend(topUtility);
+    }
+  } else {
+    if (topUtility.parentElement !== document.body) {
+      document.body.prepend(topUtility);
+    }
+    quickTabs.classList.remove("open");
+    menuToggleBtn.setAttribute("aria-expanded", "false");
+    menuToggleBtn.textContent = "☰ Valikko";
+  }
+  syncScopeScreenScale();
+}
+
 function lockBackgroundScroll() {
   if (document.body.classList.contains("modal-open")) return;
   state.savedScrollY = window.scrollY || 0;
@@ -250,7 +280,8 @@ function closeMobileMenu() {
   menuToggleBtn.textContent = "☰ Valikko";
 }
 
-menuToggleBtn.addEventListener("click", () => {
+menuToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
   const isOpen = quickTabs.classList.toggle("open");
   menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
   menuToggleBtn.textContent = isOpen ? "✕ Sulje" : "☰ Valikko";
@@ -566,6 +597,7 @@ function renderScreen() {
   });
 
   crtContent.innerHTML = buildSectionHtml(effectiveSection);
+  crtContent.scrollTop = 0;
   bindCertificatePhotoButtons(crtContent);
 
   if (!fullscreenReader.hidden) {
@@ -646,7 +678,7 @@ function closeNormalCv() {
 }
 
 crtScreen.addEventListener("click", (e) => {
-  if (e.target.closest("a, button, iframe")) return;
+  if (e.target.closest("a, button, iframe, .top-utility")) return;
   openFullscreenReader();
 });
 
@@ -859,6 +891,8 @@ function drawScope() {
   requestAnimationFrame(drawScope);
 }
 
+window.addEventListener("resize", syncUtilityPlacement);
+syncUtilityPlacement();
 updateJyuLiveMeter();
 setInterval(updateJyuLiveMeter, 60000);
 updateVisualEffects();
