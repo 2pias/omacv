@@ -189,7 +189,8 @@ const state = {
   poweredOn: true,
   waveOnly: false,
   readerOverrideSection: null,
-  openCertId: null
+  openCertId: null,
+  savedScrollY: 0
 };
 
 const chassis = document.getElementById("scope-chassis");
@@ -205,10 +206,13 @@ const labelVolts = document.getElementById("label-volts");
 const labelTime = document.getElementById("label-time");
 const labelFocus = document.getElementById("label-focus");
 
+const menuToggleBtn = document.getElementById("menu-toggle-btn");
+const quickTabs = document.getElementById("quick-tabs");
 const tabButtons = document.querySelectorAll(".tab-btn[data-section]");
 const certsTopBtn = document.getElementById("certs-top-btn");
 const waveOnlyBtn = document.getElementById("wave-only-btn");
 const normalCvBtn = document.getElementById("normal-cv-btn");
+const normalCvMobileBtn = document.getElementById("normal-cv-mobile-btn");
 const printBtn = document.getElementById("print-btn");
 const powerBtn = document.getElementById("power-btn");
 
@@ -225,6 +229,32 @@ const normalCvSheet = document.getElementById("normal-cv-sheet");
 const jyuDurationEl = document.getElementById("jyu-duration");
 const jyuPeriodEl = document.getElementById("jyu-period");
 const jyuBarFillEl = document.getElementById("jyu-bar-fill");
+
+function lockBackgroundScroll() {
+  if (document.body.classList.contains("modal-open")) return;
+  state.savedScrollY = window.scrollY || 0;
+  document.body.style.top = `-${state.savedScrollY}px`;
+  document.body.classList.add("modal-open");
+}
+
+function unlockBackgroundScroll() {
+  if (!document.body.classList.contains("modal-open")) return;
+  document.body.classList.remove("modal-open");
+  document.body.style.top = "";
+  window.scrollTo(0, state.savedScrollY);
+}
+
+function closeMobileMenu() {
+  quickTabs.classList.remove("open");
+  menuToggleBtn.setAttribute("aria-expanded", "false");
+  menuToggleBtn.textContent = "☰ Valikko";
+}
+
+menuToggleBtn.addEventListener("click", () => {
+  const isOpen = quickTabs.classList.toggle("open");
+  menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  menuToggleBtn.textContent = isOpen ? "✕ Sulje" : "☰ Valikko";
+});
 
 function getJyuPeriodInfo(now) {
   const year = now.getFullYear();
@@ -311,7 +341,7 @@ function buildCertificatesHtml() {
                   ${
                     item.type === "image"
                       ? `<img src="${encodedSrc}" alt="${item.title}" />`
-                      : `<iframe src="${encodedSrc}" title="${item.title}" style="width:100%; height:280px; border:1px solid rgba(140,254,240,0.35); border-radius:4px; margin-top:8px; background:#ffffff;"></iframe>`
+                      : `<iframe src="${encodedSrc}" title="${item.title}" style="width:100%; height:240px; border:1px solid rgba(140,254,240,0.35); border-radius:4px; margin-top:8px; background:#ffffff;"></iframe>`
                   }
                 </div>
               `
@@ -540,6 +570,7 @@ function renderScreen() {
 
   if (!fullscreenReader.hidden) {
     readerBody.innerHTML = buildSectionHtml(activeReaderKey);
+    readerBody.scrollTop = 0;
     bindCertificatePhotoButtons(readerBody);
   }
 }
@@ -585,8 +616,10 @@ function applyKnobValue(knobName, rawValue) {
 
 function openFullscreenReader() {
   if (!state.poweredOn) return;
+  closeMobileMenu();
   state.readerOverrideSection = getEffectiveScreenSection();
   fullscreenReader.hidden = false;
+  lockBackgroundScroll();
   renderScreen();
   fullscreenCloseBtn.focus();
 }
@@ -594,17 +627,21 @@ function openFullscreenReader() {
 function closeFullscreenReader() {
   state.readerOverrideSection = null;
   fullscreenReader.hidden = true;
+  unlockBackgroundScroll();
   crtScreen.focus();
 }
 
 function openNormalCv() {
+  closeMobileMenu();
   normalCvSheet.innerHTML = buildNormalCvHtml();
   normalCvModal.hidden = false;
+  lockBackgroundScroll();
   normalCvCloseBtn.focus();
 }
 
 function closeNormalCv() {
   normalCvModal.hidden = true;
+  unlockBackgroundScroll();
   normalCvBtn.focus();
 }
 
@@ -622,13 +659,16 @@ crtScreen.addEventListener("keydown", (e) => {
 
 certsTopBtn.addEventListener("click", () => {
   applyKnobValue("focus", 1);
+  closeMobileMenu();
 });
 
 waveOnlyBtn.addEventListener("click", () => {
   setWaveOnlyMode(!state.waveOnly);
+  closeMobileMenu();
 });
 
 normalCvBtn.addEventListener("click", openNormalCv);
+normalCvMobileBtn.addEventListener("click", openNormalCv);
 normalCvCloseBtn.addEventListener("click", closeNormalCv);
 normalCvPrintBtn.addEventListener("click", () => window.print());
 
@@ -652,6 +692,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!fullscreenReader.hidden) closeFullscreenReader();
     else if (!normalCvModal.hidden) closeNormalCv();
+    else closeMobileMenu();
   }
 });
 
@@ -716,10 +757,12 @@ tabButtons.forEach((btn) => {
     if (idx !== -1) {
       applyKnobValue("channel", idx);
     }
+    closeMobileMenu();
   });
 });
 
 printBtn.addEventListener("click", () => {
+  closeMobileMenu();
   window.print();
 });
 

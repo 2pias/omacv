@@ -8,8 +8,23 @@
 </head>
 <body>
   <div class="top-utility no-print">
-    <span class="brand-tag">OSCILLOSCOPE CV // TOPIAS MÄKINEN</span>
-    <div class="quick-tabs" role="tablist" aria-label="CV-osiot ja näkymät">
+    <div class="top-utility-header">
+      <span class="brand-tag">OSCILLOSCOPE CV // TOPIAS MÄKINEN</span>
+      <div class="mobile-bar-actions">
+        <button type="button" id="normal-cv-mobile-btn" class="tab-btn tab-btn--featured mobile-only-btn">★ CV</button>
+        <button
+          type="button"
+          id="menu-toggle-btn"
+          class="tab-btn menu-toggle-btn"
+          aria-expanded="false"
+          aria-controls="quick-tabs"
+        >
+          ☰ Valikko
+        </button>
+      </div>
+    </div>
+
+    <div class="quick-tabs" id="quick-tabs" role="tablist" aria-label="CV-osiot ja näkymät">
       <button type="button" class="tab-btn active" data-section="profile">CH1 Profiili</button>
       <button type="button" class="tab-btn" data-section="experience">CH2 Opinnot &amp; Työ</button>
       <button type="button" class="tab-btn" data-section="skills">CH3 Osaaminen</button>
@@ -115,7 +130,6 @@
             <span class="cal-sub">1kHz .5V</span>
           </div>
 
-          <!-- FOCUS-nuppi: 0 = CV (perus-CV-näkymä), 1 = TOD. (todistukset) -->
           <div class="rotary-block compact-focus">
             <div class="dial-ring mini-ring" id="focus-dial">
               <button type="button" class="dial-mark active" data-target-knob="focus" data-val="0" style="--deg: -75deg;">CV</button>
