@@ -217,6 +217,8 @@ const normalCvBtn = document.getElementById("normal-cv-btn");
 const normalCvMobileBtn = document.getElementById("normal-cv-mobile-btn");
 const printBtn = document.getElementById("print-btn");
 const powerBtn = document.getElementById("power-btn");
+const powerOffOverlay = document.getElementById("power-off-overlay");
+const goContactBtn = document.getElementById("go-contact-btn");
 
 const fullscreenReader = document.getElementById("fullscreen-reader");
 const fullscreenCloseBtn = document.getElementById("fullscreen-close-btn");
@@ -678,7 +680,7 @@ function closeNormalCv() {
 }
 
 crtScreen.addEventListener("click", (e) => {
-  if (e.target.closest("a, button, iframe, .top-utility")) return;
+  if (!state.poweredOn || e.target.closest("a, button, iframe, .top-utility, .power-off-overlay")) return;
   openFullscreenReader();
 });
 
@@ -798,13 +800,46 @@ printBtn.addEventListener("click", () => {
   window.print();
 });
 
-powerBtn.addEventListener("click", () => {
-  state.poweredOn = !state.poweredOn;
-  chassis.classList.toggle("powered-off", !state.poweredOn);
-  powerBtn.textContent = state.poweredOn ? "ON" : "OFF";
-  if (!state.poweredOn) {
+function replayPowerOffAnimation() {
+  if (!powerOffOverlay) return;
+  powerOffOverlay.setAttribute("aria-hidden", "false");
+  const slamEl = powerOffOverlay.querySelector(".power-off-slam");
+  if (slamEl) {
+    slamEl.style.animation = "none";
+    void slamEl.offsetWidth;
+    slamEl.style.animation = "";
+  }
+  if (goContactBtn) {
+    goContactBtn.style.animation = "none";
+    void goContactBtn.offsetWidth;
+    goContactBtn.style.animation = "";
+  }
+}
+
+function setPowerState(isOn) {
+  state.poweredOn = isOn;
+  chassis.classList.toggle("powered-off", !isOn);
+  powerBtn.textContent = isOn ? "ON" : "OFF";
+
+  if (!isOn) {
     if (!fullscreenReader.hidden) closeFullscreenReader();
     if (!normalCvModal.hidden) closeNormalCv();
+    replayPowerOffAnimation();
+  } else if (powerOffOverlay) {
+    powerOffOverlay.setAttribute("aria-hidden", "true");
+  }
+}
+
+powerBtn.addEventListener("click", () => {
+  setPowerState(!state.poweredOn);
+});
+
+goContactBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const contactIdx = channels.indexOf("contact");
+  setPowerState(true);
+  if (contactIdx !== -1) {
+    applyKnobValue("channel", contactIdx);
   }
 });
 

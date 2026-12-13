@@ -288,14 +288,15 @@ body.modal-open {
 /* Näytön koko skaalautuu suhteessa oskilloskoopin kokoon ja pysyy vakiokokoisena kaikilla kanavilla */
 .crt-bezel {
   position: relative;
+  min-height: var(--crt-height);
   height: var(--crt-height);
-  flex: 0 0 var(--crt-height);
-  overflow: hidden;
   background: linear-gradient(145deg, #76746c, #54524c);
   padding: 13px;
   border-radius: 14px;
   border: 2px solid #47453f;
   box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
 }
 
 .bezel-screw {
@@ -315,7 +316,8 @@ body.modal-open {
 .crt-screen {
   position: relative;
   width: 100%;
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: calc(var(--crt-height) - 26px);
   overflow: hidden;
   cursor: pointer;
   border-radius: 12px;
@@ -353,11 +355,11 @@ body.modal-open {
   z-index: 2;
   width: 100%;
   height: 100%;
+  min-height: 100%;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  overflow: hidden;
   filter: blur(var(--blur-amount));
 }
 
@@ -391,8 +393,9 @@ body.modal-open {
 }
 
 .crt-content {
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 1 auto;
+  min-height: 240px;
+  max-height: 360px;
   overflow-y: auto;
   background: rgba(4, 18, 22, 0.94);
   color: #ffffff;
@@ -403,6 +406,7 @@ body.modal-open {
   line-height: 1.55;
   transition: opacity 0.2s ease;
 }
+
 
 .crt-content h1,
 .crt-content h2,
@@ -1034,11 +1038,11 @@ body.modal-open {
   }
 }
 
-/* Puhelin: 3 nuppia vierekkäin lähekkäin, iso oskilloskooppi ja valikko näytön päällä */
+/* Puhelin: 3 nuppia vierekkäin lähekkäin, iso ja luettava oskilloskoopin näyttö */
 @media (max-width: 720px) {
-  :root {
+:root {
     --ui-scale: 0.62;
-    --crt-height: 430px;
+    --crt-height: 460px;
   }
 
   body {
@@ -1054,11 +1058,34 @@ body.modal-open {
     gap: 8px;
   }
 
+  .crt-bezel {
+    height: auto;
+    min-height: 460px;
+    padding: 8px;
+  }
+
+  .crt-screen {
+    min-height: 440px;
+  }
+
+  .crt-overlay {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .crt-content {
+    min-height: 270px;
+    max-height: 340px;
+    padding: 10px 11px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
   .top-utility {
     position: absolute;
-    top: 16px;
-    left: 16px;
-    right: 16px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
     width: auto;
     flex-direction: column;
     align-items: flex-end;
@@ -1076,6 +1103,11 @@ body.modal-open {
 
   .mobile-bar-actions {
     display: flex;
+  }
+
+  .mobile-bar-actions .tab-btn {
+    padding: 4px 8px;
+    font-size: 10.5px;
   }
 
   .quick-tabs {
@@ -1102,7 +1134,34 @@ body.modal-open {
   }
 
   .crt-topbar {
-    padding-right: 112px;
+    padding: 4px 118px 4px 7px;
+    font-size: 9px;
+    gap: 3px 6px;
+  }
+
+  .expand-hint {
+    display: none;
+  }
+
+  .crt-content {
+    padding: 10px 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .crt-content h1 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .crt-content h2 {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .crt-footer {
+    padding: 4px 7px;
+    font-size: 8.5px;
   }
 
   .top-controls-grid {
@@ -1138,9 +1197,112 @@ body.modal-open {
 @media (max-width: 390px) {
   :root {
     --ui-scale: 0.56;
-    --crt-height: 395px;
+    --crt-height: clamp(500px, 64dvh, 600px);
   }
 }
+/* Sammutustilan "HIRE ME / PALKKAA MINUT" -pamahdus ja yhteystietonappi */
+.power-off-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  background: radial-gradient(circle at center, rgba(24, 28, 34, 0.72) 0%, rgba(5, 8, 12, 0.96) 80%);
+  cursor: default;
+}
+
+.scope-chassis.powered-off .power-off-overlay {
+  display: flex;
+}
+
+.power-off-slam {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  animation: hireMeSlam 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slam-en,
+.slam-fi {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 0.98;
+  color: #ffffff;
+  text-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.85),
+    4px 6px 0 rgba(0, 0, 0, 0.55);
+}
+
+.slam-en {
+  font-size: clamp(34px, 5vw, 62px);
+}
+
+.slam-fi {
+  font-size: clamp(22px, 3.2vw, 38px);
+  color: var(--crt-glow);
+}
+
+.power-off-contact-btn {
+  opacity: 0;
+  animation: contactBtnReveal 0.6s ease 1.55s forwards;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border: 2px solid #fde68a;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.power-off-contact-btn:hover {
+  background: var(--cta-hover);
+  transform: translateY(-2px);
+}
+
+@keyframes hireMeSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.35) translateY(-10px);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.95) translateY(2px);
+    filter: blur(0px);
+  }
+  84% {
+    transform: scale(1.03) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes contactBtnReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 
 @media print {
   body {
@@ -1207,4 +1369,6 @@ body.modal-open {
     overflow: visible;
     height: auto;
   }
+
+  
 }
